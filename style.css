@@ -249,3 +249,34 @@ footer {
 .notice {
   box-sizing: border-box;
 }
+/* DOWNLOAD CARD - DARK THEME */
+
+.result-downloads {
+  background: transparent !important;
+}
+
+.download-card {
+  background: #100809 !important;
+  border: 1px solid #292929 !important;
+  border-radius: 14px !important;
+}
+
+.download-card-icon {
+  background: #100809 !important;
+  color: #ffffff !important;
+}
+
+.download-card-info b {
+  color: #ffffff !important;
+}
+
+.download-card-info small {
+  color: #a98f93 !important;
+}
+
+.download-link {
+  background: #100809 !important;
+  color: #ffffff !important;
+  border: 1px solid #383838 !important;
+  border-radius: 10px !important;
+}
