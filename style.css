@@ -224,3 +224,28 @@ body {
     right: 1%;
   }
 }
+/* TEST LEBAR HALAMAN */
+main {
+  width: 100%;
+  max-width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.topbar,
+footer {
+  width: 100%;
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero,
+.platform-strip,
+.downloader-section,
+.features-section,
+.how-section,
+.history-section,
+.notice {
+  box-sizing: border-box;
+}
