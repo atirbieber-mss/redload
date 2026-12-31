@@ -6,11 +6,12 @@ const input = $('#mediaUrl');
 const detected = $('#detected');
 const result = $('#resultBox');
 const submit = $('#submitBtn');
-
 const historyList = $('#historyList');
 const clearHistory = $('#clearHistory');
+const pasteBtn = $('#pasteBtn');
 
 const API_URL = 'https://api.nexadev.my.id/api/aio';
+const STORAGE_KEY = 'redload_history';
 
 const platformRules = [
   { name: 'TikTok', hosts: ['tiktok.com'], icon: '♪' },
@@ -62,9 +63,7 @@ input.addEventListener('paste', () => {
   setTimeout(updateDetection, 100);
 });
 
-// PENYIMPANAN RIWAYAT
-const STORAGE_KEY = 'redload_history';
-
+// RIWAYAT
 function getHistory() {
   try {
     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
@@ -77,10 +76,8 @@ function saveHistory(data) {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
 }
 
-// TAMPILKAN RIWAYAT
 function renderHistory() {
   const history = getHistory();
-
   historyList.replaceChildren();
 
   if (history.length === 0) {
@@ -117,19 +114,17 @@ function renderHistory() {
 
     info.append(name, url, date);
     card.appendChild(info);
-
     historyList.appendChild(card);
   });
 }
 
-// TAMBAHKAN RIWAYAT
 function addHistory(url, platform) {
   const history = getHistory();
 
   history.unshift({
-    url: url,
-    platform: platform ? platform.name : 'Tidak dikenal',
-    icon: platform ? platform.icon : '↗',
+    url,
+    platform: platform.name,
+    icon: platform.icon,
     date: new Date().toLocaleString('id-ID')
   });
 
@@ -137,8 +132,48 @@ function addHistory(url, platform) {
   renderHistory();
 }
 
-// TOMBOL PERIKSA TAUTAN
-form.addEventListener('submit', (e) => {
+// TAMPILKAN HASIL DOWNLOAD
+let downloadResults = document.createElement('div');
+downloadResults.className = 'result-downloads';
+result.appendChild(downloadResults);
+
+function showDownloads(downloads) {
+  downloadResults.replaceChildren();
+
+  if (!Array.isArray(downloads) || downloads.length === 0) {
+    downloadResults.textContent = 'Tidak ada pilihan media yang tersedia.';
+    return;
+  }
+
+  const heading = document.createElement('h3');
+  heading.textContent = 'Pilihan media';
+  downloadResults.appendChild(heading);
+
+  downloads.forEach(item => {
+    if (!item.url) return;
+
+    let safeUrl;
+
+    try {
+      safeUrl = new URL(item.url);
+      if (safeUrl.protocol !== 'https:') return;
+    } catch {
+      return;
+    }
+
+    const link = document.createElement('a');
+    link.className = 'download-link';
+    link.href = safeUrl.href;
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.textContent = item.type || 'Buka media';
+
+    downloadResults.appendChild(link);
+  });
+}
+
+// PERIKSA DAN PROSES TAUTAN
+form.addEventListener('submit', async (e) => {
   e.preventDefault();
 
   const url = input.value.trim();
@@ -149,13 +184,52 @@ form.addEventListener('submit', (e) => {
     return;
   }
 
-  addHistory(url, platform);
+  try {
+    submit.disabled = true;
+    submit.querySelector('span').textContent = 'Memproses...';
 
-  $('#resultTitle').textContent = 'Tautan berhasil diperiksa';
-  $('#resultMessage').textContent =
-    `${platform.name} terdeteksi. Riwayat pemeriksaan berhasil disimpan.`;
+    result.style.display = 'flex';
+    $('#resultTitle').textContent = 'Sedang memeriksa tautan';
+    $('#resultMessage').textContent =
+      'Mohon tunggu, REDLOAD sedang menghubungi layanan API.';
 
-  result.style.display = 'flex';
+    downloadResults.replaceChildren();
+
+    const apiUrl = new URL(API_URL);
+    apiUrl.searchParams.set('url', url);
+
+    const response = await fetch(apiUrl.toString());
+    if (!response.ok) {
+      throw new Error(`Server memberikan kode ${response.status}`);
+    }
+
+    const data = await response.json();
+
+    if (!data.status || !Array.isArray(data.downloads)) {
+      throw new Error('API tidak berhasil memproses tautan ini.');
+    }
+
+    addHistory(url, platform);
+
+    $('#resultTitle').textContent = 'Media berhasil diproses';
+    $('#resultMessage').textContent =
+      data.title || `${platform.name} berhasil diproses.`;
+
+    showDownloads(data.downloads);
+
+  } catch (error) {
+    $('#resultTitle').textContent = 'Pemrosesan gagal';
+    $('#resultMessage').textContent =
+      error.message.includes('Failed to fetch')
+        ? 'Tidak dapat menghubungi API. Periksa koneksi atau izin CORS dari penyedia API.'
+        : error.message;
+
+    downloadResults.replaceChildren();
+
+  } finally {
+    submit.disabled = false;
+    submit.querySelector('span').textContent = 'Periksa tautan';
+  }
 });
 
 // HAPUS RIWAYAT
@@ -169,8 +243,6 @@ clearHistory.addEventListener('click', () => {
 });
 
 // TOMBOL TEMPEL
-const pasteBtn = $('#pasteBtn');
-
 if (pasteBtn) {
   pasteBtn.addEventListener('click', async () => {
     try {
@@ -182,11 +254,8 @@ if (pasteBtn) {
   });
 }
 
-// JALANKAN SAAT HALAMAN DIBUKA
+// SAAT HALAMAN DIBUKA
 updateDetection();
 renderHistory();
-console.log('REDLOAD JAVASCRIPT AKTIF');
 
-console.log('History List:', document.querySelector('#historyList'));
-console.log('Clear History:', document.querySelector('#clearHistory'));
-console.log('Download Form:', document.querySelector('#downloadForm'));
+console.log('REDLOAD JAVASCRIPT AKTIF');
