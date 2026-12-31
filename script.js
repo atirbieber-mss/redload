@@ -205,7 +205,7 @@ form.addEventListener('submit', async (e) => {
     }
 
     const data = await response.json();
-
+    console.log('API DATA:', data);
     if (!data.status || !Array.isArray(data.downloads)) {
       throw new Error('API tidak berhasil memproses tautan ini.');
     }
