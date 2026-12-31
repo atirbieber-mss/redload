@@ -96,3 +96,35 @@ footer{border-top:1px solid var(--line);max-width:1200px;margin:auto;padding:28p
 .download-link:active {
   opacity: .8;
 }
+/* FIX MOBILE HORIZONTAL OVERFLOW */
+
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+#resultBox,
+.result-downloads,
+.download-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.download-card-info {
+  min-width: 0;
+  overflow: hidden;
+}
+
+.download-card-info small {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.download-link {
+  max-width: 100%;
+  box-sizing: border-box;
+}
