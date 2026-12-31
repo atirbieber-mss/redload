@@ -137,11 +137,13 @@ let downloadResults = document.createElement('div');
 downloadResults.className = 'result-downloads';
 result.appendChild(downloadResults);
 
+
 function showDownloads(downloads) {
   downloadResults.replaceChildren();
 
   if (!Array.isArray(downloads) || downloads.length === 0) {
-    downloadResults.textContent = 'Tidak ada pilihan media yang tersedia.';
+    downloadResults.textContent =
+      'Tidak ada pilihan media yang tersedia.';
     return;
   }
 
@@ -161,16 +163,39 @@ function showDownloads(downloads) {
       return;
     }
 
+    const type = (item.type || '').toLowerCase();
+    const isAudio = type.includes('audio');
+    const isHD = type.includes('hd');
+
+    const card = document.createElement('div');
+    card.className = 'download-card';
+
+    const icon = document.createElement('div');
+    icon.className = 'download-card-icon';
+    icon.textContent = isAudio ? '♫' : '▶';
+
+    const info = document.createElement('div');
+    info.className = 'download-card-info';
+
+    const title = document.createElement('b');
+    title.textContent = isAudio ? 'Audio' : isHD ? 'Video HD' : 'Video';
+
+    const description = document.createElement('small');
+    description.textContent = item.type;
+
     const link = document.createElement('a');
     link.className = 'download-link';
     link.href = safeUrl.href;
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
-    link.textContent = item.type || 'Buka media';
+    link.textContent = '↓ Download';
 
-    downloadResults.appendChild(link);
+    info.append(title, description);
+    card.append(icon, info, link);
+    downloadResults.appendChild(card);
   });
 }
+q
 
 // PERIKSA DAN PROSES TAUTAN
 form.addEventListener('submit', async (e) => {
