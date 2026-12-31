@@ -11,7 +11,7 @@ const API_URL = 'https://api.nexadev.my.id/api/aio';
 const platformRules = [
   {
     name: 'TikTok',
-    hosts: ['tiktok.com', 'vm.tiktok.com', 'vt.tiktok.com'],
+    hosts: ['tiktok.com'],
     icon: '♪'
   },
   {
@@ -21,12 +21,12 @@ const platformRules = [
   },
   {
     name: 'YouTube',
-    hosts: ['youtube.com', 'youtu.be', 'm.youtube.com'],
+    hosts: ['youtube.com', 'youtu.be'],
     icon: '▶'
   },
   {
     name: 'Facebook',
-    hosts: ['facebook.com', 'fb.watch', 'm.facebook.com'],
+    hosts: ['facebook.com', 'fb.watch'],
     icon: 'f'
   },
   {
@@ -36,11 +36,14 @@ const platformRules = [
   }
 ];
 
-// Fungsi deteksi platform
 function detectPlatform(value) {
   try {
+    if (!value.trim()) return null;
+
     const url = new URL(
-      value.match(/^https?:\/\//i) ? value : 'https://' + value
+      /^https?:\/\//i.test(value)
+        ? value
+        : 'https://' + value
     );
 
     const hostname = url.hostname.toLowerCase().replace(/^www\./, '');
@@ -49,21 +52,33 @@ function detectPlatform(value) {
       platform.hosts.some(host =>
         hostname === host || hostname.endsWith('.' + host)
       )
-    );
+    ) || null;
+
   } catch {
     return null;
   }
 }
 
-// Deteksi saat URL diketik
-input.addEventListener('input', () => {
-  const platform = detectPlatform(input.value.trim());
+function updateDetection() {
+  const platform = detectPlatform(input.value);
 
   if (platform) {
-    detected.textContent = `${platform.icon} ${platform.name} terdeteksi`;
-    detected.style.display = 'block';
+    detected.innerHTML =
+      `<span class="detect-dot"></span> ${platform.icon} ${platform.name} terdeteksi`;
+
+    detected.classList.add('is-detected');
   } else {
-    detected.textContent = '';
-    detected.style.display = 'none';
+    detected.innerHTML =
+      '<span class="detect-dot"></span> Belum terdeteksi';
+
+    detected.classList.remove('is-detected');
   }
+}
+
+input.addEventListener('input', updateDetection);
+input.addEventListener('change', updateDetection);
+input.addEventListener('paste', () => {
+  setTimeout(updateDetection, 100);
 });
+
+updateDetection();
