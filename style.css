@@ -128,3 +128,36 @@ body {
   max-width: 100%;
   box-sizing: border-box;
 }
+/* FIX RESULT BOX LAYOUT */
+
+#resultBox {
+  flex-wrap: wrap;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+#resultBox > .result-downloads {
+  flex: 0 0 100%;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.download-card {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.download-card-info {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.download-link {
+  flex-shrink: 0;
+}q
