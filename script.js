@@ -185,3 +185,8 @@ if (pasteBtn) {
 // JALANKAN SAAT HALAMAN DIBUKA
 updateDetection();
 renderHistory();
+console.log('REDLOAD JAVASCRIPT AKTIF');
+
+console.log('History List:', document.querySelector('#historyList'));
+console.log('Clear History:', document.querySelector('#clearHistory'));
+console.log('Download Form:', document.querySelector('#downloadForm'));
