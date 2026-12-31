@@ -195,7 +195,6 @@ function showDownloads(downloads) {
     downloadResults.appendChild(card);
   });
 }
-q
 
 // PERIKSA DAN PROSES TAUTAN
 form.addEventListener('submit', async (e) => {
