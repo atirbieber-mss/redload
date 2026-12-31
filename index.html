@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#100809">
+  <meta name="description" content="REDLOAD — downloader media dengan tampilan modern.">
+  <title>REDLOAD — Media Downloader</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">R</span><span>RED<span class="brand-accent">LOAD</span><small>MEDIA DOWNLOADER</small></span></a>
+    <nav><a class="nav-link active" href="#home">Beranda</a><a class="nav-link" href="#how">Cara kerja</a><a class="nav-link" href="#features">Fitur</a></nav>
+    <a class="header-cta" href="#downloader">Mulai sekarang <span>↗</span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Buka menu">☰</button>
+  </header>
+
+  <main>
+    <section class="hero" id="home">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> SIMPLE. FAST. CLEAN.</div>
+        <h1>Konten favorit,<br><span>lebih mudah</span><br>disimpan.</h1>
+        <p class="hero-desc">Satu tempat untuk mengelola tautan media sosial dan menyimpan konten yang memang boleh kamu unduh.</p>
+        <div class="hero-actions"><a class="primary-btn" href="#downloader">Coba REDLOAD <span>↓</span></a><a class="text-btn" href="#how">Pelajari cara kerja <span>↗</span></a></div>
+        <div class="hero-proof"><div class="avatar-stack"><i>T</i><i>I</i><i>Y</i></div><span>Antarmuka praktis <b>•</b> Tanpa instalasi</span></div>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="art-card back-card"><span class="tiny-label">YOUR MEDIA SPACE</span><div class="fake-lines"><i></i><i></i><i></i></div><div class="fake-wave"></div></div>
+        <div class="art-card main-card"><div class="card-top"><span class="mini-logo">R</span><span class="live-pill">● READY</span></div><div class="play-circle">▶</div><div class="art-caption">SAVE YOUR<br><b>FAVORITE MOMENTS</b></div><div class="progress-track"><i></i></div><div class="card-foot"><span>REDLOAD PLAYER</span><span>00:24</span></div></div>
+        <div class="floating-chip chip-top">✦ Smooth experience</div><div class="floating-chip chip-bottom"><span class="chip-icon">↧</span><span><b>One simple tool</b><small>All your links in one place</small></span></div>
+      </div>
+    </section>
+
+    <section class="platform-strip">
+      <span class="strip-label">PLATFORM YANG DIDUKUNG UNTUK DETEKSI LINK</span>
+      <div class="platforms"><span><b class="platform-icon tiktok">♪</b>TikTok</span><span><b class="platform-icon instagram">◎</b>Instagram</span><span><b class="platform-icon youtube">▶</b>YouTube</span><span><b class="platform-icon facebook">f</b>Facebook</span><span><b class="platform-icon xbrand">𝕏</b>X</span></div>
+    </section>
+
+    <section class="downloader-section" id="downloader">
+      <div class="section-heading"><div class="eyebrow">✦ MEDIA DOWNLOADER</div><h2>Mulai dari <span>satu tautan.</span></h2><p>Tempel tautan media yang ingin kamu simpan.</p></div>
+      <div class="download-panel">
+        <div class="panel-header"><div><span class="panel-icon">↧</span><b>Download media</b></div><span class="secure-label"><i></i> LINK CHECKER</span></div>
+        <form id="downloadForm">
+          <label for="mediaUrl">URL MEDIA</label>
+          <div class="url-input-wrap"><span class="link-symbol">↗</span><input id="mediaUrl" type="url" placeholder="Tempel link TikTok, Instagram, YouTube..." autocomplete="url" required><button type="button" class="paste-btn" id="pasteBtn">Tempel <span>▣</span></button></div>
+          <div class="input-hint"><span>ⓘ</span> Pastikan tautan dapat diakses dan kamu memiliki izin untuk menyimpan kontennya.</div>
+          <div class="options-row"><div class="option-group"><label for="quality">KUALITAS</label><select id="quality"><option value="best">Terbaik tersedia</option><option value="1080">1080p</option><option value="720">720p</option><option value="480">480p</option><option value="audio">Audio saja (jika tersedia)</option></select></div><div class="option-group"><label>PLATFORM TERDETEKSI</label><div class="detected" id="detected"><span class="detect-dot"></span> Belum terdeteksi</div></div></div>
+          <button class="submit-btn" id="submitBtn" type="submit"><span>Periksa tautan</span><b>→</b></button>
+        </form>
+        <div class="result-box" id="resultBox" aria-live="polite"><div class="result-icon">✓</div><div><b id="resultTitle">Tautan siap diperiksa</b><p id="resultMessage">Hasil pemeriksaan akan muncul di sini.</p></div></div>
+        <div class="panel-note">REDLOAD tidak menyimpan salinan konten. Hormati privasi kreator dan ketentuan masing-masing platform.</div>
+      </div>
+    </section>
+
+    <section class="features-section" id="features">
+      <div class="section-heading"><div class="eyebrow">✦ KENAPA REDLOAD?</div><h2>Dibuat untuk pengalaman<br><span>yang lebih nyaman.</span></h2></div>
+      <div class="feature-grid">
+        <article class="feature-card"><div class="feature-icon">⚡</div><h3>Alur sederhana</h3><p>Tempel tautan, periksa platform, lalu lanjutkan melalui layanan pemrosesan yang terhubung.</p><span class="feature-number">01</span></article>
+        <article class="feature-card"><div class="feature-icon">◈</div><h3>Desain responsif</h3><p>Tampilan menyesuaikan layar ponsel, tablet, maupun desktop dengan nyaman.</p><span class="feature-number">02</span></article>
+        <article class="feature-card"><div class="feature-icon">⌁</div><h3>Riwayat lokal</h3><p>Daftar tautan yang pernah diperiksa tersimpan di browser perangkatmu.</p><span class="feature-number">03</span></article>
+        <article class="feature-card"><div class="feature-icon">⛨</div><h3>Lebih transparan</h3><p>Jelaskan status integrasi dan jangan menganggap tautan berhasil sebelum layanan memprosesnya.</p><span class="feature-number">04</span></article>
+      </div>
+    </section>
+
+    <section class="how-section" id="how">
+      <div class="how-copy"><div class="eyebrow">✦ CARA KERJA</div><h2>Tiga langkah,<br><span>tanpa ribet.</span></h2><p>REDLOAD membantu memeriksa tautan. Pemrosesan unduhan membutuhkan penyedia API yang sah dan sudah kamu konfigurasi.</p></div>
+      <div class="steps">
+        <div class="step"><span>01</span><div><h3>Salin tautan</h3><p>Salin tautan media dari platform yang didukung.</p></div><b>↗</b></div>
+        <div class="step"><span>02</span><div><h3>Tempel & periksa</h3><p>Masukkan tautan untuk mendeteksi platform dan memvalidasi format.</p></div><b>⌕</b></div>
+        <div class="step"><span>03</span><div><h3>Proses dengan layanan</h3><p>Setelah API resmi/berizin dihubungkan, opsi media akan ditampilkan.</p></div><b>↓</b></div>
+      </div>
+    </section>
+
+    <section class="history-section">
+      <div class="history-head"><div><div class="eyebrow">✦ AKTIVITAS</div><h2>Riwayat pemeriksaan</h2></div><button id="clearHistory" class="clear-btn">Hapus riwayat ×</button></div>
+      <div id="historyList" class="history-list"><div class="empty-history"><span>◷</span><p>Belum ada aktivitas. Tautan yang kamu periksa akan muncul di sini.</p></div></div>
+    </section>
+
+    <section class="notice"><span class="notice-icon">ⓘ</span><div><b>Gunakan secara bertanggung jawab</b><p>Unduh hanya konten milikmu sendiri, konten yang memang diizinkan kreatornya, atau materi yang lisensinya memperbolehkan pengunduhan. Jangan gunakan untuk melewati pengaturan privasi, paywall, atau pembatasan akses.</p></div></section>
+  </main>
+
+  <footer><a class="brand" href="#"><span class="brand-mark">R</span><span>RED<span class="brand-accent">LOAD</span><small>MEDIA DOWNLOADER</small></span></a><span>© 2026 REDLOAD. Built for a better media workflow.</span><a href="#home">Kembali ke atas ↑</a></footer>
+  <script src="/script.js"></script>
+</body>
+</html>
