@@ -160,4 +160,50 @@ body {
 
 .download-link {
   flex-shrink: 0;
-}q
+}
+/* REDLOAD MOBILE OVERFLOW FIX */
+
+html {
+  width: 100%;
+  overflow-x: clip;
+}
+
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+@media (max-width: 560px) {
+  .hero,
+  .platform-strip,
+  .downloader-section,
+  .features-section,
+  .how-section,
+  .history-section,
+  footer {
+    max-width: 100%;
+    min-width: 0;
+  }
+
+  .hero-art {
+    max-width: 100%;
+    overflow: hidden;
+  }
+
+  .download-panel {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .result-box {
+    width: 100%;
+    min-width: 0;
+  }
+}
