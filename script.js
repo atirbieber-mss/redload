@@ -199,6 +199,7 @@ form.addEventListener('submit', async (e) => {
     apiUrl.searchParams.set('url', url);
 
     const response = await fetch(apiUrl.toString());
+    console.log('API RESPONSE:', response.status);
     if (!response.ok) {
       throw new Error(`Server memberikan kode ${response.status}`);
     }
