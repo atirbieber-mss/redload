@@ -41,14 +41,8 @@ form.addEventListener('submit',async e=>{
   saveHistory(url,platform);
   submit.disabled=true; submit.querySelector('span').textContent='Memeriksa tautan...';
   showResult('Tautan terdeteksi',`${platform.name} dikenali. Pemeriksaan format berhasil, tetapi pengunduhan belum aktif karena API pemrosesan belum dikonfigurasi.`);
-  // The site intentionally does not scrape social platforms. Connect a compliant provider
-  // in netlify/functions/resolve.js and call it here when configured.
-  try {
-    const response=await fetch('/.netlify/functions/resolve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({url,platform:platform.name,quality:$('#quality').value})});
-    const data=await response.json();
-    if(response.ok && data.downloadUrl){showResult('Media siap diunduh','Layanan mengembalikan tautan media.');const a=document.createElement('a');a.href=data.downloadUrl;a.download='';a.textContent='Unduh media';a.className='primary-btn';a.style.display='inline-block';a.style.marginTop='12px';$('#resultBox').appendChild(a)}
-    else if(data.message) showResult('Tautan terdeteksi',data.message);
-  } catch(err) { /* Static preview works without the optional function. */ }
+  // GitHub Pages is static hosting; it cannot run Netlify Functions.
+  // Link detection works, but real media processing needs a separate authorized API.
   finally{submit.disabled=false;submit.querySelector('span').textContent='Periksa tautan'}
 });
 $('#clearHistory').addEventListener('click',()=>{localStorage.removeItem('redload-history');renderHistory()});
