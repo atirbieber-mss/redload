@@ -280,3 +280,11 @@ footer {
   border: 1px solid #383838 !important;
   border-radius: 10px !important;
 }
+.result-downloads .download-card,
+.result-downloads .download-card-icon,
+.result-downloads .download-link {
+  background: #100809 !important;
+  color: #ffffff !important;
+  border: 1px solid #292929 !important;
+  border-radius: 12px !important;
+}
