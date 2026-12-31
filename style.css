@@ -188,40 +188,32 @@ body {
   .how-section,
   .history-section,
   footer {
+    width: 100%;
     max-width: 100%;
     min-width: 0;
+    box-sizing: border-box;
   }
 
   .hero-art {
+    width: 100%;
     max-width: 100%;
     overflow: hidden;
+    transform: scale(.88);
+    margin: -8px auto 0;
   }
 
   .download-panel {
     width: 100%;
+    max-width: 100%;
     min-width: 0;
+    box-sizing: border-box;
   }
 
   .result-box {
     width: 100%;
+    max-width: 100%;
     min-width: 0;
-  }
-}
-/* FIX HERO MOBILE WIDTH */
-
-@media (max-width: 560px) {
-  .hero-art {
-    width: 100%;
-    max-width: 100%;
-    overflow: hidden;
-    transform: none;
-    margin-left: 0;
-    margin-right: 0;
-  }
-
-  .orbit-a,
-  .orbit-b {
-    max-width: 100%;
+    box-sizing: border-box;
   }
 
   .main-card {
